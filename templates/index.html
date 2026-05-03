@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ session.get('theme', 'light') }}">
+
+<div class="topbar">
+    <div class="logo">Recipe Manager</div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <a class="active" href="/">📖 My Recipes</a>
+        <a href="/add">＋ Create Recipe</a>
+        <a href="/categories">🏷 Categories</a>
+        <a href="/shopping-list">🛒 Shopping List</a>
+        <a href="/settings">⚙ Settings</a>
+    </div>
+
+    <div class="content">
+        <div class="header">
+            <div>
+                <h1>My Recipes 🌿</h1>
+                <p>You have {{ recipes|length }} recipes</p>
+            </div>
+
+            <a class="create-btn" href="/add">＋ Create Recipe</a>
+        </div>
+
+        <form class="search-form" method="GET" action="/">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search recipes..."
+                value="{{ search }}"
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="cards">
+            {% for recipe in recipes %}
+            <div class="card">
+                <div class="image-box">
+                    {{ recipe.category }}
+                </div>
+
+                <div class="card-body">
+                    <h2>{{ recipe.title }}</h2>
+
+                    <p>
+                        ⏱
+                        {{ recipe.cooking_time // 60 }}h
+                        {{ recipe.cooking_time % 60 }}m
+                    </p>
+
+                    <p>🏷 {{ recipe.category }}</p>
+                </div>
+
+                <div class="actions">
+                    <a href="/details/{{ recipe.id }}">👁</a>
+                    <a href="/edit/{{ recipe.id }}">✏️</a>
+                    <a class="delete" href="/delete/{{ recipe.id }}">🗑</a>
+                </div>
+            </div>
+            {% else %}
+            <p>No recipes yet. Add your first recipe!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

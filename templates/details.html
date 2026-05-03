@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Details</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ session.get('theme', 'light') }}">
+
+<div class="topbar">
+    <div class="logo">Recipe Manager</div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <a href="/">📖 My Recipes</a>
+        <a href="/add">＋ Create Recipe</a>
+        <a href="/categories">🏷 Categories</a>
+        <a href="/shopping-list">🛒 Shopping List</a>
+        <a href="/settings">⚙ Settings</a>
+    </div>
+
+    <div class="content">
+        <h1>{{ recipe.title }}</h1>
+
+        <div class="card">
+            <div class="card-body">
+                <p><b>Category:</b> {{ recipe.category }}</p>
+
+                <p>
+                    <b>Cooking Time:</b>
+                    {{ recipe.cooking_time // 60 }}h
+                    {{ recipe.cooking_time % 60 }}m
+                </p>
+
+                <h3>Ingredients</h3>
+                <p>{{ recipe.ingredients }}</p>
+
+                <h3>Instructions</h3>
+                <p>{{ recipe.instructions }}</p>
+            </div>
+        </div>
+
+        <div style="margin-top:15px;">
+            <a class="small-btn edit" href="/edit/{{ recipe.id }}">Edit</a>
+            <a class="small-btn delete" href="/delete/{{ recipe.id }}">Delete</a>
+            <a class="back" href="/">← Back</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

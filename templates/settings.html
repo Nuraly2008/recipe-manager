@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ session.get('theme', 'light') }}">
+
+<div class="topbar">
+    <div class="logo">Recipe Manager</div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <a href="/">📖 My Recipes</a>
+        <a href="/add">＋ Create Recipe</a>
+        <a href="/categories">🏷 Categories</a>
+        <a href="/shopping-list">🛒 Shopping List</a>
+        <a class="active" href="/settings">⚙ Settings</a>
+    </div>
+
+    <div class="content">
+        <h1>Settings</h1>
+        <p>Application options and preferences.</p>
+
+        <div class="card">
+            <div class="card-body">
+                <h2>Theme</h2>
+                <p>Choose application theme.</p>
+
+                <form method="POST" action="/change-theme">
+                    <select name="theme">
+                        <option value="light" {% if session.get('theme') == 'light' %}selected{% endif %}>Light</option>
+                        <option value="dark" {% if session.get('theme') == 'dark' %}selected{% endif %}>Dark</option>
+                    </select>
+
+                    <button type="submit">Save Theme</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- DELETE -->
+        <div class="card">
+            <div class="card-body">
+                <h2>Clear All Recipes</h2>
+                <p>This will delete all recipes from the database.</p>
+
+                <form method="POST" action="/clear">
+                    <button type="submit" style="background:#e74c3c;">
+                        Delete All Recipes
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2>About Application</h2>
+                <p>
+                    Recipe Manager is a Flask web application for managing recipes.
+                    Users can create, view, update, and delete recipes.
+                    The system uses SQLite for data storage.Created by Adilgereyev Nuraly,Tulindinov Ali.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category_name }} Recipes</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ session.get('theme', 'light') }}">
+
+<div class="topbar">
+    <div class="logo">Recipe Manager</div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <a href="/">📖 My Recipes</a>
+        <a href="/add">＋ Create Recipe</a>
+        <a class="active" href="/categories">🏷 Categories</a>
+        <a href="/shopping-list">🛒 Shopping List</a>
+        <a href="/settings">⚙ Settings</a>
+    </div>
+
+    <div class="content">
+        <div class="header">
+            <div>
+                <h1>{{ category_name }} Recipes</h1>
+                <p>You have {{ recipes|length }} recipes in this category</p>
+            </div>
+
+            <a class="create-btn" href="/add">＋ Add Recipe</a>
+        </div>
+
+        <div class="cards">
+            {% for recipe in recipes %}
+            <div class="card">
+
+                <div class="image-box">
+                    {{ recipe.category }}
+                </div>
+
+                <div class="card-body">
+                    <h2>{{ recipe.title }}</h2>
+
+                    <p>
+                        ⏱ 
+                        {{ recipe.cooking_time // 60 }}h 
+                        {{ recipe.cooking_time % 60 }}m
+                    </p>
+
+                    <p>🏷 {{ recipe.category }}</p>
+                </div>
+
+                <div class="actions">
+                    <a href="/details/{{ recipe.id }}">👁</a>
+                    <a href="/edit/{{ recipe.id }}">✏️</a>
+                    <a class="delete" href="/delete/{{ recipe.id }}">🗑</a>
+                </div>
+
+            </div>
+            {% else %}
+            <p>No recipes in this category yet.</p>
+            {% endfor %}
+        </div>
+
+        <a class="back" href="/categories">← Back to Categories</a>
+    </div>
+</div>
+
+</body>
+</html>

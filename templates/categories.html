@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categories</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ session.get('theme', 'light') }}">
+
+<div class="topbar">
+    <div class="logo">Recipe Manager</div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <a href="/">📖 My Recipes</a>
+        <a href="/add">＋ Create Recipe</a>
+        <a class="active" href="/categories">🏷 Categories</a>
+        <a href="/shopping-list">🛒 Shopping List</a>
+        <a href="/settings">⚙ Settings</a>
+    </div>
+
+    <div class="content">
+        <h1>Categories</h1>
+        <p>Choose a category to view saved recipes.</p>
+
+        <div class="cards">
+            {% for category in categories %}
+            <a class="category-card" href="/category/{{ category.url }}">
+                <div class="card">
+                    <div class="card-body">
+                        <h2>{{ category.name }}</h2>
+                        <p>View all {{ category.name }} recipes</p>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

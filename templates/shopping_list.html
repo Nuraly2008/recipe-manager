@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping List</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ session.get('theme', 'light') }}">
+
+<div class="topbar">
+    <div class="logo">Recipe Manager</div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <a href="/">📖 My Recipes</a>
+        <a href="/add">＋ Create Recipe</a>
+        <a href="/categories">🏷 Categories</a>
+        <a class="active" href="/shopping-list">🛒 Shopping List</a>
+        <a href="/settings">⚙ Settings</a>
+    </div>
+
+    <div class="content">
+        <h1>Shopping List</h1>
+        <p>Ingredients from your saved recipes.</p>
+
+        <div class="cards">
+            {% for recipe in recipes %}
+            <div class="card">
+                <div class="card-body">
+                    <h2>{{ recipe.title }}</h2>
+                    <ul>
+                        {% for item in recipe.ingredients.split(',') %}
+                        <li>{{ item.strip() }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% else %}
+            <p>No ingredients yet. Add recipes first.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

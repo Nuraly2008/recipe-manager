@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Recipe</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{{ session.get('theme', 'light') }}">
+
+<div class="topbar">
+    <div class="logo">Recipe Manager</div>
+</div>
+
+<div class="layout">
+    <div class="sidebar">
+        <a href="/">📖 My Recipes</a>
+        <a href="/add">＋ Create Recipe</a>
+        <a href="/categories">🏷 Categories</a>
+        <a href="/shopping-list">🛒 Shopping List</a>
+        <a href="/settings">⚙ Settings</a>
+    </div>
+
+    <div class="content">
+        <h1>Edit Recipe</h1>
+
+        <form method="POST">
+
+            <label>Recipe Title</label>
+            <input type="text" name="title" value="{{ recipe.title }}" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="Breakfast" {% if recipe.category == "Breakfast" %}selected{% endif %}>Breakfast</option>
+                <option value="Lunch" {% if recipe.category == "Lunch" %}selected{% endif %}>Lunch</option>
+                <option value="Dinner" {% if recipe.category == "Dinner" %}selected{% endif %}>Dinner</option>
+                <option value="Snacks" {% if recipe.category == "Snacks" %}selected{% endif %}>Snacks</option>
+            </select>
+
+            <label>Ingredients</label>
+            <textarea name="ingredients" required>{{ recipe.ingredients }}</textarea>
+
+            <label>Instructions</label>
+            <textarea name="instructions" required>{{ recipe.instructions }}</textarea>
+
+            <label>Cooking Time</label>
+            <div style="display:flex; gap:10px;">
+                <input type="number" name="hours" value="{{ recipe.cooking_time // 60 }}" min="0">
+                <input type="number" name="minutes" value="{{ recipe.cooking_time % 60 }}" min="0" max="59">
+            </div>
+
+            <button type="submit">Update Recipe</button>
+        </form>
+
+        <a class="back" href="/">← Back</a>
+    </div>
+</div>
+
+</body>
+</html>

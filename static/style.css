@@ -1,0 +1,213 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+.topbar {
+    height: 65px;
+    background: #2f3542;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: calc(100vh - 65px);
+    background: white;
+    padding: 25px 15px;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #374151;
+    padding: 15px 20px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.sidebar a:hover,
+.sidebar .active {
+    background: #eaf7ec;
+    color: #27ae60;
+}
+
+.content {
+    flex: 1;
+    padding: 35px 45px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.create-btn {
+    background: #27ae60;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.image-box {
+    height: 150px;
+    background: linear-gradient(135deg, #a8e063, #56ab2f);
+    color: white;
+    display: flex;
+    align-items: end;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.card-body {
+    padding: 18px;
+}
+
+.actions {
+    display: flex;
+    border-top: 1px solid #e5e7eb;
+}
+
+.actions a {
+    flex: 1;
+    text-align: center;
+    padding: 13px;
+    text-decoration: none;
+    color: #374151;
+}
+
+.actions a:hover {
+    background: #f3f4f6;
+}
+
+.actions .delete {
+    color: #e74c3c;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea, select {
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 13px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #27ae60;
+}
+
+.category-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.search-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+}
+
+.danger-btn {
+    background: #e74c3c;
+}
+
+/* DARK MODE */
+
+body.dark {
+    background: #111827;
+    color: #f9fafb;
+}
+
+body.dark .sidebar {
+    background: #1f2937;
+}
+
+body.dark .sidebar a {
+    color: #f9fafb;
+}
+
+body.dark .sidebar a:hover,
+body.dark .sidebar .active {
+    background: #374151;
+    color: #22c55e;
+}
+
+body.dark .card,
+body.dark form,
+body.dark .search-form {
+    background: #1f2937;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select {
+    background: #374151;
+    color: white;
+    border: 1px solid #6b7280;
+}
+
+body.dark .actions {
+    border-top: 1px solid #374151;
+}
